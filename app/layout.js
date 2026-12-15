@@ -10,7 +10,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Georama:wdth,wght@112.5,400;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Georama:wdth,wght@112.5,300;112.5,400;112.5,600&display=swap"
           rel="stylesheet"
         />
         <style>{`html { font-size: clamp(13px, 0.35vw + 12px, 16px); }`}</style>

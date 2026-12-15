@@ -78,7 +78,7 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
           display: none;
           height: 2.7rem;
         }
-        .header.is-scrolled .logo { position: static; }
+        .header.is-scrolled .logo { position: absolute; top: 0; left: 53px; }
         .header.is-scrolled .logo-top { display: none; }
         .header.is-scrolled .logo-scrolled { display: block; }
         .nav {
@@ -89,10 +89,11 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
           gap: 8px 0;
           font-family: "Georama", Arial, Helvetica, sans-serif;
           font-stretch: semi-expanded;
-          font-size: 0.8125rem;
-          font-weight: 400;
+          font-size: 0.75rem;
+          font-weight: 300;
           line-height: 30px;
           color: #FFFFFFB3;
+          margin-right: 40px;
         }
         .nav a { color: #FFFFFFB3; padding: 0 12px; }
         .nav a:hover { color: #fff; text-decoration: none; }
