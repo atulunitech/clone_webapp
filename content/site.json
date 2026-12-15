@@ -494,5 +494,31 @@
         }
       ]
     }
-  ]
+  ],
+  "chatbot": {
+    "greeting": "Hi! I'm the website assistant. Pick a question below, or type your own.",
+    "fallback": "Sorry, I don't have an answer for that yet. Please choose one of the suggested questions or use the Contact Us link in the footer.",
+    "suggestions": [
+      {
+        "question": "What is a rights issue?",
+        "answer": "A rights issue is an offer to existing shareholders to buy additional shares in proportion to the shares they already hold."
+      },
+      {
+        "question": "Where can I find the annual reports?",
+        "answer": "The annual reports and financial statements are listed under Documents & Reports on the Rights Issue 2025 page. Click View to open a document."
+      },
+      {
+        "question": "What services do you offer?",
+        "answer": "We offer contract logistics, freight forwarding, B2B express, last-mile delivery and mobility solutions."
+      },
+      {
+        "question": "Who is the registrar for the issue?",
+        "answer": "The registrar and transfer agent (RTA) details are in the Agreement RTA document under Documents & Reports."
+      },
+      {
+        "question": "How can I contact you?",
+        "answer": "Please use the Contact Us link in the footer, or visit the office address shown at the bottom of the page."
+      }
+    ]
+  }
 }

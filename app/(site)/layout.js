@@ -1,5 +1,6 @@
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
+import Chatbot from "../../components/Chatbot";
 import { readContent } from "../../lib/content";
 
 export default async function SiteLayout({ children }) {
@@ -9,6 +10,7 @@ export default async function SiteLayout({ children }) {
       <SiteHeader nav={data.nav} logoTop={data.site.logoTop} logoScrolled={data.site.logoScrolled} />
       {children}
       <SiteFooter footer={data.footer} />
+      <Chatbot config={data.chatbot} />
     </>
   );
 }

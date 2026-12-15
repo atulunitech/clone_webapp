@@ -353,6 +353,24 @@ function SiteTab({ data, setData }) {
       </Card>
 
       <Card>
+        <CardHeader title="Chatbot" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
+        <Divider />
+        <CardContent>
+          <Stack spacing={2}>
+            <TextField multiline minRows={2} label="Greeting" value={data.chatbot.greeting} onChange={(e) => setData({ ...data, chatbot: { ...data.chatbot, greeting: e.target.value } })} />
+            <TextField multiline minRows={2} label="Fallback answer (unknown questions)" value={data.chatbot.fallback} onChange={(e) => setData({ ...data, chatbot: { ...data.chatbot, fallback: e.target.value } })} />
+            <Typography variant="subtitle2" fontWeight={600}>Suggested questions and answers</Typography>
+            <ListEditor
+              items={data.chatbot.suggestions}
+              onChange={(suggestions) => setData({ ...data, chatbot: { ...data.chatbot, suggestions } })}
+              fields={[{ key: "question", label: "Question" }, { key: "answer", label: "Answer" }]}
+              addLabel="question"
+            />
+          </Stack>
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardHeader title="Footer" titleTypographyProps={{ variant: "subtitle1", fontWeight: 600 }} />
         <Divider />
         <CardContent>
