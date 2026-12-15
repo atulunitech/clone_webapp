@@ -2,17 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const NAV = [
-  { label: "About Us", href: "/our-brand-story" },
-  { label: "Solutions", href: "#" },
-  { label: "Industries", href: "#" },
-  { label: "Technology & Innovation", href: "#" },
-  { label: "People & Culture", href: "#" },
-  { label: "Green Logistics", href: "#" },
-  { label: "Insights", href: "#" },
-];
-
-export default function SiteHeader() {
+export default function SiteHeader({ nav, logoTop, logoScrolled }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,20 +15,20 @@ export default function SiteHeader() {
   return (
     <header className={`header${scrolled ? " is-scrolled" : ""}`}>
       <div className="header-inner">
-        <a href="/rights-issue-2025" className="logo" aria-label="Home">
+        <a href="/" className="logo" aria-label="Home">
           <img
             className="logo-top"
-            src="/mahindra-logo.png"
+            src={logoTop}
             alt="Mahindra Logistics logo"
           />
           <img
             className="logo-scrolled"
-            src="/logo1.png"
+            src={logoScrolled}
             alt="Mahindra Logistics logo"
           />
         </a>
         <nav className="nav">
-          {NAV.map((item) => (
+          {nav.map((item) => (
             <a key={item.label} href={item.href}>{item.label}</a>
           ))}
         </nav>

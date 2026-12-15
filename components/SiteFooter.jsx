@@ -1,42 +1,5 @@
 "use client";
 
-const FOOTER_COLUMNS = [
-  {
-    title: "About Us",
-    links: ["Our Brand Story", "JV & Subsidiaries", "Seino MLL Logistics Private Limited", "Awards", "Sustainability", "Leadership Team", "Contact Us"],
-  },
-  {
-    title: "Operations Excellence",
-    links: ["Integrated Management System", "The Company Way", "Centre of Excellence", "ACE & IN", "Lean Six Sigma", "PULSE"],
-  },
-  {
-    title: "Investor Relations",
-    links: ["Board of Directors", "Policies", "Financial Results", "Investor Interaction", "Disclosures under SEBI regulations", "Corporate Announcement", "Shareholder Information"],
-  },
-  {
-    title: "Business Associates",
-    links: ["Pinnacle Awards", "BA Development Programme", "Coffee with MD", "Chai Pe Charcha", "Aadhya", "Helpdesk", "BA Employee Training", "Pratibimb", "Bandhan"],
-  },
-  {
-    title: "Media",
-    links: ["News Articles", "Press Releases", "Newsletter"],
-  },
-  {
-    title: "CSR",
-    links: ["Building Communities", "Skill Development", "Educational Support"],
-  },
-  {
-    title: "Safety",
-    links: ["Safety Policy", "Safety Risk Management", "Safety Assurance", "Safety Promotion"],
-  },
-  {
-    title: "Certifications",
-    links: ["ISO 9001:2015 (Quality Management System)", "ISO 14001:2015 (Environmental Management System)", "ISO 45001:2018 (Occupational Health & Safety Management System)"],
-  },
-];
-
-const POLICY_LINKS = ["Desh Chaalak", "Connecting India", "Terms of Use", "Privacy Notice", "Cookies Policy", "Terms & Conditions", "Disclaimer"];
-
 const SOCIAL = [
   {
     label: "X",
@@ -78,17 +41,18 @@ const SOCIAL = [
   },
 ];
 
-export default function SiteFooter() {
+export default function SiteFooter({ footer }) {
+  const socialIcon = (label) => SOCIAL.find((x) => x.label === label)?.icon ?? label;
   return (
     <>
       <footer className="footer">
         <div className="footer-columns">
-          {FOOTER_COLUMNS.map((col) => (
+          {footer.columns.map((col) => (
             <div key={col.title} className="footer-col">
               <h4>{col.title}</h4>
               <ul>
                 {col.links.map((l) => (
-                  <li key={l}><a href="#">{l}</a></li>
+                  <li key={l.label}><a href={l.href}>{l.label}</a></li>
                 ))}
               </ul>
             </div>
@@ -97,31 +61,28 @@ export default function SiteFooter() {
 
         <div className="footer-bottom">
           <a href="#" className="footer-logo" aria-label="Home">
-            <img src="/logo1.png" alt="Mahindra Logistics logo" height="44" />
+            <img src={footer.logo} alt="Logo" height="44" />
           </a>
-          <address>
-            10th &amp; 11th Floor, Example Tower, Plot No 00, Example Road,
-            City (East), State, Country
-          </address>
+          <address>{footer.address}</address>
           <div className="social">
-            {SOCIAL.map((s) => (
-              <a key={s.label} href="#" aria-label={s.label}>{s.icon}</a>
+            {footer.social.map((s) => (
+              <a key={s.label} href={s.href} aria-label={s.label}>{socialIcon(s.label)}</a>
             ))}
           </div>
           <div className="policy-links">
-            {POLICY_LINKS.map((p, i) => (
-              <span key={p}>
-                <a href="#">{p}</a>
-                {i < POLICY_LINKS.length - 1 && <span className="sep"> | </span>}
+            {footer.policyLinks.map((p, i) => (
+              <span key={p.label}>
+                <a href={p.href}>{p.label}</a>
+                {i < footer.policyLinks.length - 1 && <span className="sep"> | </span>}
               </span>
             ))}
           </div>
         </div>
 
         <div className="footer-copy">
-          <span>Copyright © 2026. All rights reserved.</span>
-          <span>Your Company Ltd.</span>
-          <span>C.I.N: XXXXXXXXXXXXXXXXXXXXX</span>
+          <span>{footer.copyright}</span>
+          <span>{footer.company}</span>
+          <span>{footer.cin}</span>
         </div>
       </footer>
       <style jsx>{`
