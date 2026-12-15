@@ -4,8 +4,9 @@ import { useState } from "react";
 import {
   Alert, AppBar, Box, Button, Card, CardActionArea, CardContent, CardHeader, Chip, Divider, Drawer,
   IconButton, InputAdornment, Link, List, ListItemButton, ListItemIcon, ListItemText, Snackbar,
-  Stack, TextField, Toolbar, Typography, MenuItem,
+  Stack, TextField, Toolbar, Typography, MenuItem, useMediaQuery,
 } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import ArticleIcon from "@mui/icons-material/Article";
 import ViewHeadlineIcon from "@mui/icons-material/ViewHeadline";
@@ -53,7 +54,7 @@ function ImageField({ label, value, onChange }) {
   const [err, setErr] = useState("");
   return (
     <Stack spacing={1}>
-      <Stack direction="row" spacing={1} alignItems="center">
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ xs: "stretch", sm: "center" }}>
         <TextField
           label={label}
           size="small"
@@ -478,6 +479,8 @@ export default function AdminPanel({ initial }) {
   const [data, setData] = useState(initial);
   const [tab, setTab] = useState("dashboard");
   const [toast, setToast] = useState(null);
+  const [navOpen, setNavOpen] = useState(false);
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
 
   async function save() {
     const res = await fetch("/api/admin/content", {
@@ -500,18 +503,31 @@ export default function AdminPanel({ initial }) {
     <Box sx={{ display: "flex", minHeight: "100vh" }}>
       <AppBar position="fixed" sx={{ zIndex: (t) => t.zIndex.drawer + 1, bgcolor: "#1d2327" }} elevation={0}>
         <Toolbar>
-          <Typography variant="h6" sx={{ fontWeight: 600, mr: 3 }}>Site admin</Typography>
-          <Link href="/" target="_blank" rel="noreferrer" color="inherit" underline="hover" sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+          {isMobile && (
+            <IconButton color="inherit" aria-label="Open menu" onClick={() => setNavOpen(true)} sx={{ mr: 1 }}>
+              <MenuIcon />
+            </IconButton>
+          )}
+          <Typography variant="h6" noWrap sx={{ fontWeight: 600, mr: { xs: 1, md: 3 } }}>Site admin</Typography>
+          <Link href="/" target="_blank" rel="noreferrer" color="inherit" underline="hover" sx={{ display: { xs: "none", md: "flex" }, alignItems: "center", gap: 0.5 }}>
             Visit site <OpenInNewIcon fontSize="inherit" />
           </Link>
           <Box sx={{ flexGrow: 1 }} />
-          <Button color="inherit" startIcon={<LogoutIcon />} onClick={logout} sx={{ mr: 1 }}>Log out</Button>
-          <Button variant="contained" startIcon={<SaveIcon />} onClick={save}>Save changes</Button>
+          <Button color="inherit" onClick={logout} sx={{ mr: 1, minWidth: 0 }} startIcon={<LogoutIcon />}>
+            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>Log out</Box>
+          </Button>
+          <Button variant="contained" onClick={save} startIcon={<SaveIcon />} sx={{ minWidth: 0 }}>
+            <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>Save changes</Box>
+            <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>Save</Box>
+          </Button>
         </Toolbar>
       </AppBar>
 
       <Drawer
-        variant="permanent"
+        variant={isMobile ? "temporary" : "permanent"}
+        open={isMobile ? navOpen : true}
+        onClose={() => setNavOpen(false)}
+        ModalProps={{ keepMounted: true }}
         sx={{
           width: DRAWER_WIDTH,
           flexShrink: 0,
@@ -524,7 +540,10 @@ export default function AdminPanel({ initial }) {
             <ListItemButton
               key={m.key}
               selected={tab === m.key}
-              onClick={() => setTab(m.key)}
+              onClick={() => {
+                setTab(m.key);
+                setNavOpen(false);
+              }}
               sx={{
                 color: "#f0f0f1",
                 "&.Mui-selected": { bgcolor: "#2271b1", color: "#fff" },
@@ -539,7 +558,7 @@ export default function AdminPanel({ initial }) {
         </List>
       </Drawer>
 
-      <Box component="main" sx={{ flexGrow: 1, p: 3, mt: 8, minWidth: 0, bgcolor: "background.default" }}>
+      <Box component="main" sx={{ flexGrow: 1, p: { xs: 2, md: 3 }, mt: 8, minWidth: 0, bgcolor: "background.default" }}>
         <Typography variant="h5" component="h1" sx={{ mb: 3, fontWeight: 400 }}>{title}</Typography>
         {tab === "dashboard" && <DashboardTab data={data} setTab={setTab} />}
         {tab === "pages" && <PagesTab data={data} setData={setData} />}

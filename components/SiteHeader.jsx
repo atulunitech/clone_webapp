@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 export default function SiteHeader({ nav, logoTop, logoScrolled }) {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -27,9 +28,21 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
             alt="Mahindra Logistics logo"
           />
         </a>
-        <nav className="nav">
+        <button
+          type="button"
+          className={`menu-btn${open ? " is-open" : ""}`}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <nav id="site-nav" className={`nav${open ? " open" : ""}`}>
           {nav.map((item) => (
-            <a key={item.label} href={item.href}>{item.label}</a>
+            <a key={item.label} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
           ))}
         </nav>
       </div>
@@ -98,11 +111,57 @@ export default function SiteHeader({ nav, logoTop, logoScrolled }) {
         .nav a { color: #FFFFFFB3; padding: 0 12px; }
         .nav a:hover { color: #fff; text-decoration: none; }
 
+        .menu-btn { display: none; }
+
         @media (max-width: 1000px) {
           .header-inner { flex-wrap: wrap; padding: 14px 20px; gap: 14px; min-height: 0; }
-          .logo { position: static; }
-          .logo-top { height: 5rem; }
-          .nav { justify-content: flex-start; }
+          .header .logo,
+          .header.is-scrolled .logo {
+            position: static;
+            top: auto;
+            left: auto;
+          }
+          .logo-top { display: none; }
+          .logo-scrolled { display: block; height: 3rem; }
+          .header.is-scrolled .logo-scrolled { height: 2.5rem; }
+          .menu-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            margin-left: auto;
+            width: 44px;
+            height: 44px;
+            padding: 0 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 4px;
+            cursor: pointer;
+          }
+          .menu-btn span {
+            display: block;
+            height: 2px;
+            background: #fff;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+          }
+          .menu-btn.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+          .menu-btn.is-open span:nth-child(2) { opacity: 0; }
+          .menu-btn.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+          .nav {
+            display: none;
+            flex: 1 1 100%;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0;
+            margin-right: 0;
+            font-size: 0.875rem;
+            line-height: 1.4;
+          }
+          .nav.open { display: flex; }
+          .nav a {
+            padding: 12px 4px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+          }
         }
       `}</style>
     </header>
